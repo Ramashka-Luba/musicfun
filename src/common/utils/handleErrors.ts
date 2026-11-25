@@ -25,13 +25,14 @@ export const handleErrors = (error: FetchBaseQueryError) => {
 
       case 400: // Длинный title
         if (isErrorWithDetailArray(error.data)) {
+          const errorMessage = error.data.errors[0].detail
+          if (errorMessage.includes("refresh")) return // не залогиненый, есть refreshToken
           errorToast(trimToMaxLength(error.data.errors[0].detail))
         } else {
           errorToast(JSON.stringify(error.data))
         }
         break
 
-      case 401: // Unauthorized
       case 403: // Например махимум 10 плэйлистов / удалить чужой плейлист
       case 429: // Сломан api-key
         // ✅ 1. Type Assertions
