@@ -1,5 +1,7 @@
 import { baseApi } from "@/app/baseApi.ts"
 import type { TracksResponse } from "@/features/traks/api/tracksApi.type.ts"
+import { withZodCatch } from "@/common/utils"
+import { tracksResponseSchema } from "@/features/traks/model/tracks.schema.ts"
 
 export const tracksApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -29,6 +31,7 @@ export const tracksApi = baseApi.injectEndpoints({
         url: "playlists/tracks",
         params: { pageNumber: pageParam, pageSize: 10, paginationType: "offset" },
       }),
+      ...withZodCatch(tracksResponseSchema),
     }),
   }),
 })

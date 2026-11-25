@@ -8,5 +8,6 @@ export const baseApi = createApi({
   // keepUnusedDataFor: 40, // кэш глобально умирает через 40 сек
   // refetchOnFocus: true, // обновляет глобально данные, когда вернул фокус на страницу, но уходят обсолютно все запросы
   // refetchOnReconnect: true, // обновляет глобально данные, после того как не было соединение с сетью
+  // skipSchemaValidation: process.env.NODE_ENV === "production", // отключить zod глобально
   endpoints: () => ({}),
 })

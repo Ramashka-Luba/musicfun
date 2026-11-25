@@ -7,6 +7,9 @@ import type {
 } from "@/features/playlists/api/playlistApi.type.ts"
 import { baseApi } from "@/app/baseApi.ts"
 import type { Images } from "@/common/types"
+import { playlistCreateResponseSchema, playlistsResponseSchema } from "@/features/playlists/model/playlists.schemas.ts"
+import { withZodCatch } from "@/common/utils"
+import { imagesSchema } from "@/common/schemas"
 
 export const playlistApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -15,6 +18,8 @@ export const playlistApi = baseApi.injectEndpoints({
         url: "playlists",
         params,
       }),
+      ...withZodCatch(playlistsResponseSchema),
+      // skipSchemaValidation: process.env.NODE_ENV === "production", // отключить zod локально
       providesTags: ["Playlist"],
       // keepUnusedDataFor: 30, // кэш для плэйлиста умирает через 30 сек
     }),
@@ -25,6 +30,7 @@ export const playlistApi = baseApi.injectEndpoints({
         url: "playlists",
         body,
       }),
+      ...withZodCatch(playlistCreateResponseSchema),
       invalidatesTags: ["Playlist"],
     }),
 
@@ -91,6 +97,7 @@ export const playlistApi = baseApi.injectEndpoints({
           body: formData,
         }
       },
+      ...withZodCatch(imagesSchema),
       invalidatesTags: ["Playlist"],
     }),
 

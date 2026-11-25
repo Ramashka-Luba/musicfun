@@ -1,11 +1,14 @@
 import { baseApi } from "@/app/baseApi.ts"
 import type { LoginArgs, LoginResponse, MeResponse } from "@/features/auth/api/authApi.type.ts"
 import { AUTH_KEYS } from "@/common/constants"
+import { withZodCatch } from "@/common/utils"
+import { loginResponseSchema, meResponseSchema } from "@/features/auth/model/auth.schema.ts"
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getMe: build.query<MeResponse, void>({
       query: () => "auth/me",
+      ...withZodCatch(meResponseSchema),
       providesTags: ["Auth"],
     }),
 
@@ -24,6 +27,7 @@ export const authApi = baseApi.injectEndpoints({
         // Invalidate after saving tokens
         dispatch(authApi.util.invalidateTags(["Auth"]))
       },
+      ...withZodCatch(loginResponseSchema),
     }),
 
     logout: build.mutation<void, void>({
