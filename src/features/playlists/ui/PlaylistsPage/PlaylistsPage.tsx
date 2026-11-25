@@ -1,6 +1,5 @@
 import { useFetchPlaylistsQuery } from "@/features/playlists/api/playlistApi.ts"
 import s from "./PlaylistPage.module.css"
-import { CreatePlaylistForm } from "@/features/playlists/ui/PlaylistsPage/CreatePlaylistForm/CreatePlaylistForm.tsx"
 import { type ChangeEvent, useState } from "react"
 import { useDebounceValue } from "@/common/hooks"
 import { Pagination } from "@/common/components"
@@ -39,7 +38,6 @@ export const PlaylistsPage = () => {
   return (
     <div className={s.container}>
       <h1>Playlists Page</h1>
-      <CreatePlaylistForm />
       <input type={"search"} placeholder={"Search playlist by title"} onChange={(e) => searchPlaylistHandler(e)} />
       <PlaylistList playlists={data?.data || []} isPlaylistsLoading={isLoading} />
       <Pagination

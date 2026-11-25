@@ -14,7 +14,6 @@ export const EditPlaylistForm = ({ playlistId, setPlaylistId, handleSubmit, edit
   const [updatePlaylist] = useUpdatePlaylistMutation()
 
   const onSubmit: SubmitHandler<UpdatePlaylistArgs> = (data) => {
-    console.log(data)
     if (!playlistId) return
     updatePlaylist({
       playlistId,

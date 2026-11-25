@@ -1,4 +1,4 @@
-import { NavLink } from "react-router"
+import { Link, NavLink } from "react-router"
 import s from "./Header.module.css"
 import { PATH } from "@/common/routing"
 import { useGetMeQuery, useLogoutMutation } from "@/features/auth/api/authApi.ts"
@@ -8,7 +8,6 @@ const navItems = [
   { to: PATH.MAIN, label: "Main" },
   { to: PATH.PLAYLISTS, label: "Playlists" },
   { to: PATH.TRACK, label: "Track" },
-  { to: PATH.PROFILE, label: "Profile" },
 ]
 
 export const Header = () => {
@@ -32,7 +31,7 @@ export const Header = () => {
       </nav>
       {data && (
         <div className={s.loginContainer}>
-          <p>{data.login}</p>
+          <Link to={PATH.PROFILE}>{data.login}</Link>
           <button onClick={logoutHandler}>logout</button>
         </div>
       )}
