@@ -1,12 +1,18 @@
 import * as z from "zod"
 import { currentUserReactionSchema, imagesSchema, tagSchema, userSchema } from "@/common/schemas"
 
+// For Create Form
 export const createPlaylistSchema = z.object({
-  title: z
-    .string()
-    .min(1, "The title length must be more than 1 character")
-    .max(100, "The title length must be less than 100 characters"),
-  description: z.string().max(1000, "The description length must be less than 1000 characters."),
+  data: z.object({
+    type: z.literal("playlists"),
+    attributes: z.object({
+      title: z
+        .string()
+        .min(1, "The title length must be more than 1 character")
+        .max(100, "The title length must be less than 100 characters"),
+      description: z.string().max(1000, "The description length must be less than 1000 characters.").nullish(),
+    }),
+  }),
 })
 
 export const playlistMetaSchema = z.object({
@@ -18,7 +24,7 @@ export const playlistMetaSchema = z.object({
 
 export const playlistAttributesSchema = z.object({
   title: z.string(),
-  description: z.string(),
+  description: z.string().nullish(),
   addedAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
   order: z.int(),

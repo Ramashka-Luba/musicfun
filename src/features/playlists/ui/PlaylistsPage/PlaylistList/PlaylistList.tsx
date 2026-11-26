@@ -29,7 +29,7 @@ export const PlaylistList = ({ playlists, isPlaylistsLoading }: Props) => {
         data: {
           attributes: {
             title: playlist.attributes.title,
-            description: playlist.attributes.description,
+            description: playlist.attributes.description ?? "",
             tagIds: playlist.attributes.tags.map((t) => t.id),
           },
         },
